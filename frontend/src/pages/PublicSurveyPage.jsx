@@ -87,7 +87,7 @@ export default function PublicSurveyPage({ publicIdOverride, onCompleted, batter
 
   if (isLoadingBundle) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-hero-glow">
+      <div className="survey-public-state flex min-h-screen items-center justify-center bg-hero-glow">
         <div className="colmena-card px-8 py-6 text-sm text-muted">Cargando…</div>
       </div>
     );
@@ -95,7 +95,7 @@ export default function PublicSurveyPage({ publicIdOverride, onCompleted, batter
 
   if (isBundleError || !bundle) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-hero-glow px-4">
+      <div className="survey-public-state flex min-h-screen items-center justify-center bg-hero-glow px-4">
         <div className="colmena-card max-w-md px-8 py-10 text-center">
           <BrandMark className="mx-auto mb-4 h-8 w-8" />
           <p className="text-lg font-bold text-dark">Esta encuesta no está disponible.</p>
@@ -109,7 +109,7 @@ export default function PublicSurveyPage({ publicIdOverride, onCompleted, batter
 
   if (bundle.requires_invitation && !session) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-hero-glow px-4">
+      <main className="survey-public-state flex min-h-screen items-center justify-center bg-hero-glow px-4">
         <form className="colmena-card w-full max-w-md space-y-4 p-8" onSubmit={(event) => {
           event.preventDefault();
           createSessionMutation.mutate(invitationToken.trim());
@@ -131,7 +131,7 @@ export default function PublicSurveyPage({ publicIdOverride, onCompleted, batter
 
   if (completed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-hero-glow px-4">
+      <div className="survey-public-state flex min-h-screen items-center justify-center bg-hero-glow px-4">
         <div className="colmena-card max-w-md px-8 py-10 text-center">
           <CheckCircle2 size={32} className="mx-auto mb-4 text-turquoise" />
           <p className="text-lg font-bold text-dark">¡Gracias por responder!</p>
@@ -142,7 +142,7 @@ export default function PublicSurveyPage({ publicIdOverride, onCompleted, batter
   }
 
   if (!session && !bundle.requires_invitation && createSessionMutation.isError) {
-    return <div role="alert" className="mx-auto max-w-lg p-8 text-red-700">
+    return <div role="alert" className="survey-public-error mx-auto max-w-lg p-8 text-red-700">
       No fue posible iniciar el instrumento. Comprueba el enlace e inténtalo desde la batería.
     </div>;
   }
@@ -177,7 +177,7 @@ export default function PublicSurveyPage({ publicIdOverride, onCompleted, batter
 
     return (
       <div className="survey-shell" data-survey-skin={theme.style} data-survey-align={theme.layout.align} style={buildSurveyThemeVars(theme)}>
-        {batteryContext && <p className="mx-auto max-w-4xl px-4 pt-3 text-xs font-bold text-[#31578d]">{batteryContext}</p>}
+        {batteryContext && <p className="survey-battery-context mx-auto max-w-4xl px-4 pt-3 text-xs font-bold text-[#31578d]">{batteryContext}</p>}
         <SurveyProgressHeader
           studyName={bundle.study_name}
           answered={answeredCount}

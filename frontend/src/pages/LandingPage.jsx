@@ -50,6 +50,7 @@ export default function LandingPage() {
           <a href="#plataforma" onClick={() => setMenuOpen(false)}>Plataforma</a>
           <a href="#como-funciona" onClick={() => setMenuOpen(false)}>Cómo funciona</a>
           <a href="#instrumentos" onClick={() => setMenuOpen(false)}>Instrumentos</a>
+          <Link to="/demo" onClick={() => setMenuOpen(false)}>Demo sintético</Link>
           <div className="aurora-landing__nav-actions">
             <Link to={signedIn ? '/colmena' : '/login'} className="aurora-landing__nav-login">{signedIn ? 'Mi panel' : 'Ingresar'}</Link>
             {!signedIn && registrationOpen ? <Link to="/signup" className="aurora-landing__nav-cta">Crear cuenta <ArrowRight size={15} /></Link> : null}
@@ -64,6 +65,7 @@ export default function LandingPage() {
           <p>AURORA convierte la evaluación psicosocial en un proceso claro: aplica el instrumento, comprende tus datos y prepara decisiones respaldadas por un informe técnico.</p>
           <div className="aurora-landing__hero-actions">
             <Link to={primaryHref} className="aurora-landing__button aurora-landing__button--primary">{primaryLabel}<ArrowRight size={19} /></Link>
+            <Link to="/demo" className="aurora-landing__button aurora-landing__button--ghost">Explorar demo sintético <BarChart3 size={18} /></Link>
             <a href="#plataforma" className="aurora-landing__button aurora-landing__button--ghost">Conocer la plataforma <ArrowDownRight size={18} /></a>
           </div>
           {!signedIn && registrationOpen ? <p className="aurora-landing__offer">Tu cuenta comienza con cuatro evaluaciones gratuitas.</p> : null}

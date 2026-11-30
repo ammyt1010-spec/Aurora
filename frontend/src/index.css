@@ -1004,6 +1004,72 @@ summary::-webkit-details-marker {
   color: #DC2626;
 }
 
+/* The questionnaire is public and lives outside .aurora-app. Its theme
+   variables arrive inline from the form builder, so the user's dark choice
+   must override only light/dark surfaces and text, not the chosen accent. */
+.dark .survey-shell {
+  color-scheme: dark;
+  --survey-bg: #0d182b !important;
+  --survey-text: #f2f7ff !important;
+  --survey-muted: #bfd0e3;
+  --survey-surface: rgba(25, 42, 66, .94);
+  --survey-surface-border: #405672;
+  --survey-border: #405672;
+  --survey-accent-soft: color-mix(in srgb, var(--survey-accent) 20%, #172b43);
+  --survey-accent-text: #f2f7ff;
+  background: radial-gradient(ellipse at 85% 0%, rgba(42, 117, 174, .22), transparent 40%), #0d182b;
+}
+.dark .survey-shell[data-survey-skin="modernist"] { background: #0d182b; }
+.dark .survey-shell .survey-header { border-color: var(--survey-border); background: rgba(13, 24, 43, .93); }
+.dark .survey-shell .survey-card { box-shadow: 0 14px 35px rgba(0, 5, 16, .27), inset 0 1px rgba(213, 235, 255, .06); }
+.dark .survey-shell :is(.survey-input, .survey-textarea, .survey-option,
+  .survey-toggle, .survey-rank-row, .survey-rank-btn) {
+  border-color: var(--survey-border);
+  background: #203651;
+  color: var(--survey-text);
+}
+.dark .survey-shell :is(.survey-input, .survey-textarea)::placeholder { color: #a8bbd0; }
+.dark .survey-shell :is(.survey-option, .survey-toggle):hover,
+.dark .survey-shell .survey-rank-btn:hover { background: #2a4564; border-color: #7cc9de; }
+.dark .survey-shell :is(.survey-option.selected, .survey-toggle.selected),
+.dark .survey-shell[data-survey-skin="modernist"] :is(.survey-option.selected, .survey-toggle.selected) {
+  border-color: color-mix(in srgb, var(--survey-accent) 58%, white);
+  color: #f7fbff;
+  background: color-mix(in srgb, var(--survey-accent) 22%, #1c3550);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--survey-accent) 28%, transparent);
+}
+.dark .survey-shell[data-survey-skin="modernist"] :is(.survey-option, .survey-toggle, .survey-rank-row, .survey-rank-btn),
+.dark .survey-shell[data-survey-skin="modernist"] :is(.survey-input, .survey-textarea) { background: #203651; }
+.dark .survey-shell[data-survey-skin="modernist"] :is(.survey-option.selected, .survey-toggle.selected) {
+  background: color-mix(in srgb, var(--survey-accent) 22%, #1c3550);
+}
+.dark .survey-shell .survey-section-banner { border-color: var(--survey-border); background: #1c304b; }
+.dark .survey-shell .survey-section-tag { color: #94e7de; background: #17443e; }
+.dark .survey-shell :is(.survey-all-kicker, .survey-nps-value) { color: color-mix(in srgb, var(--survey-accent) 63%, white); }
+.dark .survey-shell :is(.survey-error-note, .survey-all-missing) { color: #ff969e; }
+.dark .survey-shell .survey-btn-primary,
+.dark .survey-shell[data-survey-skin="modernist"] .survey-btn-primary { color: #0d182b; background: #86d9e8; }
+.dark .survey-shell .survey-btn-primary:hover:not(:disabled) { background: #a5e7ef; }
+.dark .survey-shell .survey-btn-secondary { color: var(--survey-text); background: #203651; border-color: var(--survey-border); }
+.dark .survey-shell .survey-btn-secondary:hover:not(:disabled) { background: #2a4564; }
+.dark .survey-shell .survey-header button { color: var(--survey-text); border-color: var(--survey-border); background: #203651; }
+.dark .survey-shell .survey-header button:hover { color: #fff; background: #2a4564; }
+.dark .survey-shell :is(button, input, textarea):focus-visible { outline: 3px solid #8ee0f0; outline-offset: 2px; }
+.dark .survey-public-state { color: #f2f7ff; background: #0d182b; }
+.dark .survey-public-state :is(.text-dark, .text-muted) { color: #e5f0fb; }
+.dark .survey-public-state .colmena-card { border-color: #405672; background: #1a2d47; }
+.dark .survey-battery-context { color: #a6e2f2; }
+.dark .survey-public-error { color: #ff9ca8; }
+.dark .aurora-battery-shell { color: #f2f7ff; background: #0d182b; }
+.dark .aurora-battery-shell :is(.aurora-battery-header, [class~="bg-white"]) { color: #f2f7ff; border-color: #405672; background: #1a2d47; }
+.dark .aurora-battery-header [aria-label="AURORA Professional"] span:first-child { color: #f2f7ff; }
+.dark .aurora-battery-header [aria-label="AURORA Professional"] span:last-child { color: #bfd0e3; }
+.dark .aurora-battery-shell .aurora-battery-step { color: #d8f3ff; background: #24445d; }
+.dark .aurora-battery-shell .aurora-battery-progress { background: #314a66; }
+.dark .aurora-battery-shell [role="alert"] { color: #ff9ca8; }
+.dark .aurora-battery-shell :is(.text-\[\#64748B\], .text-\[\#246293\]) { color: #bfd0e3; }
+.dark .aurora-battery-shell footer { color: #bfd0e3; }
+
 /* ── Dark Mode Overrides ────────────────────── */
 .dark body {
   background: #0f172a radial-gradient(circle at 50% -20%, rgba(99,102,241,0.1), transparent 60%);

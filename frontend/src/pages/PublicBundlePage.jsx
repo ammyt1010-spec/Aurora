@@ -36,17 +36,17 @@ export default function PublicBundlePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0A1F44]">
+    <main className="aurora-battery-shell min-h-screen bg-[#F8FAFC] text-[#0A1F44]">
       <div className="mx-auto max-w-5xl space-y-3 px-3 py-4 sm:px-5">
-        <header className="rounded-xl border border-[#DBE8F0] bg-white px-4 py-3 shadow-sm">
+        <header className="aurora-battery-header rounded-xl border border-[#DBE8F0] bg-white px-4 py-3 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <BrandLogo />
-            {evaluations.length > 0 && <span className="rounded-lg bg-[#EEF7FB] px-3 py-2 text-xs font-bold text-[#246293]">
+            {evaluations.length > 0 && <span className="aurora-battery-step rounded-lg bg-[#EEF7FB] px-3 py-2 text-xs font-bold text-[#246293]">
               {finished ? 'Evaluación completada' : 'Instrumento ' + (currentIndex + 1) + ' de ' + evaluations.length}
             </span>}
           </div>
           <h1 className="mt-2 text-lg font-extrabold">{query.data?.title || 'Batería de evaluaciones'}</h1>
-          {evaluations.length > 0 && <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E3EBF5]"
+          {evaluations.length > 0 && <div className="aurora-battery-progress mt-2 h-1.5 overflow-hidden rounded-full bg-[#E3EBF5]"
             role="progressbar" aria-label="Progreso de instrumentos completados"
             aria-valuenow={Math.min(evaluations.length, currentIndex)} aria-valuemin={0} aria-valuemax={evaluations.length}>
             <div className="h-full rounded-full bg-gradient-to-r from-[#00B4CD] to-[#6366F1]"

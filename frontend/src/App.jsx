@@ -7,6 +7,7 @@ import { LoadingState } from './components/ui/LoadingState.jsx';
 
 const DashboardPage = lazy(() => import('./pages/colmena/DashboardPage.jsx'));
 const LandingPage = lazy(() => import('./pages/LandingPage.jsx'));
+const PublicDemoPage = lazy(() => import('./pages/PublicDemoPage.jsx'));
 const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
 const SignupPage = lazy(() => import('./pages/SignupPage.jsx'));
 const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage.jsx'));
@@ -37,6 +38,7 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/verify-email" element={<VerifyEmailPage />} />
+      <Route path="/demo" element={<PublicDemoPage />} />
       <Route path="/encuesta/:publicId" element={<PublicSurveyPage />} />
       <Route path="/bateria/:publicId" element={<PublicBundlePage />} />
 

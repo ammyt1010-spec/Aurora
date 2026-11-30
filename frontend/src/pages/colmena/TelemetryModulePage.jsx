@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BarChart3, BookOpen } from 'lucide-react';
 
 import { listProjects } from '../../api/projects.js';
@@ -40,6 +40,7 @@ export default function TelemetryModulePage() {
           <p className="text-xs text-muted leading-relaxed">
             Para monitorear respuestas en tiempo real, solicita primero un instrumento desde el Catálogo de Instrumentos.
           </p>
+          <Link to="/demo" className="text-xs font-bold text-cyan-700 underline dark:text-cyan-300">Ver demo sintético del tablero</Link>
           <button
             type="button"
             onClick={() => navigate('/colmena')}

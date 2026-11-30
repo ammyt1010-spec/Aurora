@@ -65,6 +65,9 @@
 .aurora-landing__button--primary:hover { box-shadow: 0 18px 42px rgba(31, 202, 214, .31); }
 .aurora-landing__button--ghost { color: #e9f4ff; border: 1px solid rgba(198, 229, 255, .29); background: rgba(255,255,255,.04); }
 .aurora-landing__button--ghost:hover { background: rgba(255,255,255,.09); }
+.aurora-auth__public-demo { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; padding: 11px 14px; border: 1px solid #94d2dd; border-radius: 10px; color: #105878; background: #e8f9fb; font-size: 12px; font-weight: 800; text-align: center; }
+.aurora-auth__public-demo:hover { background: #d8f2f7; }
+.dark .aurora-auth__public-demo { color: #dbfaff; border-color: #4b8194; background: #20455a; }
 .aurora-landing__hero-notes { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 29px; color: #95afc6; font-size: 11px; font-weight: 600; }
 .aurora-landing__hero-notes span { display: inline-flex; align-items: center; gap: 6px; }
 .aurora-landing__hero-notes svg { color: #61ddcf; }

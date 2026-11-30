@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Check, ClipboardList, QrCode } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 import { getCensopasPlans } from '../../api/instruments.js';
 import { getTariffs, getTrialStatus } from '../../api/billing.js';
@@ -70,6 +71,7 @@ export default function DashboardPage() {
             <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#2B69A5]">Paso 1 de 3</span>
             <h1 className="text-lg font-extrabold text-[#0A1F44]">Inicio · elige el instrumento</h1>
             <p className="text-xs text-[#64748B]">Puedes seleccionar uno o ambos. Cada instrumento tendrá su propio enlace e informe.</p>
+            <Link to="/demo" className="mt-1 inline-block text-xs font-bold text-[#087D9B] underline underline-offset-2 dark:text-cyan-300">Ver demo sintético del recorrido completo</Link>
             {trial && <p className="mt-1 text-xs font-semibold text-[#087D9B]" aria-live="polite">
               {trial.remaining} de {trial.limit} evaluaciones completas gratuitas disponibles en esta cuenta.
             </p>}

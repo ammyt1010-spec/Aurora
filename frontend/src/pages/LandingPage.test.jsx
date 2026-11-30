@@ -26,6 +26,7 @@ describe('AURORA public landing', () => {
     expect(screen.getByText('Versión corta')).toBeInTheDocument();
     expect(screen.getByText('Versión media')).toBeInTheDocument();
     expect(await screen.findByRole('link', { name: 'Crear cuenta' })).toHaveAttribute('href', '/signup');
+    expect(screen.getAllByRole('link', { name: /demo sintético/i }).some((link) => link.getAttribute('href') === '/demo')).toBe(true);
   });
 
   it('opens accessible mobile navigation and points an authenticated user to the panel', async () => {

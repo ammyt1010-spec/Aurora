@@ -84,6 +84,10 @@ export default function LoginPage() {
           <p className="text-center text-sm font-medium text-slate-500">Ingresa a tu espacio empresarial</p>
         </div>
 
+        <Link to="/demo" className="aurora-auth__public-demo">
+          <BarChart3 size={17} /> Explorar demo sintético sin cuenta <ArrowLeft size={15} className="rotate-180" />
+        </Link>
+
         {isDemoAllowed && (
           <div className="space-y-2.5">
             <Button

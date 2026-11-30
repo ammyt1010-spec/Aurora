@@ -1,5 +1,6 @@
 import { ListFilter, Square } from 'lucide-react';
 import { BrandMark } from '../../../../brand/BrandMark.jsx';
+import ThemeToggle from '../../../ui/ThemeToggle.jsx';
 
 export default function SurveyProgressHeader({ studyName, answered, total, viewMode, onToggleViewMode }) {
   const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
@@ -13,6 +14,7 @@ export default function SurveyProgressHeader({ studyName, answered, total, viewM
             <span>{studyName}</span>
           </div>
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             {onToggleViewMode && (
               <button
                 type="button"

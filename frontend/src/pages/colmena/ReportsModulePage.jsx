@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FileBarChart2, BookOpen } from 'lucide-react';
 
 import { listProjects } from '../../api/projects.js';
@@ -41,6 +41,7 @@ export default function ReportsModulePage() {
           <p className="text-xs text-muted leading-relaxed">
             Para generar un informe profesional, configura el instrumento del estudio y solicita la cotización correspondiente.
           </p>
+          <Link to="/demo" className="text-xs font-bold text-cyan-700 underline dark:text-cyan-300">Ver informe sintético de muestra</Link>
           <button
             type="button"
             onClick={() => navigate('/colmena')}

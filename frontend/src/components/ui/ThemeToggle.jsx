@@ -5,8 +5,9 @@ export default function ThemeToggle() {
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('aurora-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('aurora-theme'); } catch { /* Storage can be disabled. */ }
+    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
     
     if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
       setIsDark(true);
@@ -20,11 +21,11 @@ export default function ThemeToggle() {
   const toggleTheme = () => {
     if (isDark) {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('aurora-theme', 'light');
+      try { localStorage.setItem('aurora-theme', 'light'); } catch { /* Keep this session's choice. */ }
       setIsDark(false);
     } else {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('aurora-theme', 'dark');
+      try { localStorage.setItem('aurora-theme', 'dark'); } catch { /* Keep this session's choice. */ }
       setIsDark(true);
     }
   };
