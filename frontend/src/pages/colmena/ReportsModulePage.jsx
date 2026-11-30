@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FileBarChart2, BookOpen } from 'lucide-react';
 
 import { listProjects } from '../../api/projects.js';
@@ -13,7 +13,7 @@ import ProjectReportsPage from './project/ProjectReportsPage.jsx';
 export default function ReportsModulePage() {
   const navigate = useNavigate();
   const [selectedProjectId, setSelectedProjectId] = useState(() => getActiveProjectId());
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isFetching } = useQuery({
     queryKey: ['reports-module-projects'],
     queryFn: () => listProjects({ page: 1, pageSize: 50 }),
   });
@@ -22,7 +22,13 @@ export default function ReportsModulePage() {
 
   const projects = data?.items ?? [];
   const storedId = selectedProjectId;
-  const activeProject = projects.find((p) => String(p.id) === String(storedId)) || projects[0];
+  if (storedId && !projects.some((project) => String(project.id) === String(storedId)) && isFetching) {
+    return <LoadingState label="Abriendo la evaluación seleccionada..." />;
+  }
+  const miningProject = projects.find(
+    (p) => p.id === 23 || (p.name && (p.name.toLowerCase().includes('san crist') || p.name.toLowerCase().includes('minera')))
+  );
+  const activeProject = projects.find((p) => String(p.id) === String(storedId)) || miningProject || projects[0];
 
   if (!activeProject) {
     return (
@@ -35,6 +41,7 @@ export default function ReportsModulePage() {
           <p className="text-xs text-muted leading-relaxed">
             Para generar un informe profesional, configura el instrumento del estudio y solicita la cotización correspondiente.
           </p>
+          <Link to="/demo" className="text-xs font-bold text-cyan-700 underline dark:text-cyan-300">Ver informe sintético de muestra</Link>
           <button
             type="button"
             onClick={() => navigate('/colmena')}
